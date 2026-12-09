@@ -2715,6 +2715,17 @@ describe('Catalog / Lookup', () => {
         assert.ok(fn !== null);
     });
 
+    it('lookupSsjsFunction finds Script.Util constructors and request methods', () => {
+        for (const name of ['HttpRequest', 'HttpGet', 'setHeader']) {
+            const fn = service.lookupSsjsFunction(name);
+            assert.ok(fn !== null, name);
+            assert.equal(fn.name.toLowerCase(), name.toLowerCase());
+        }
+        const all = new Set(service.getAllSsjsFunctions().map((f) => f.name));
+        assert.ok(all.has('HttpRequest'));
+        assert.ok(all.has('HttpGet'));
+    });
+
     it('getAllAmpscriptFunctions returns a non-empty array', () => {
         const fns = service.getAllAmpscriptFunctions();
         assert.ok(fns.length > 0);

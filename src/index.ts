@@ -68,6 +68,8 @@ import {
     httpHeaderMethods,
     dateTimeTimezoneMethods,
     errorUtilMethods,
+    scriptUtilConstructors,
+    scriptUtilRequestMethods,
 } from './data/ssjs.js';
 import type { SsjsFunction } from './data/ssjs.js';
 import {
@@ -349,6 +351,8 @@ export class SfmcLanguageService {
             ...httpHeaderMethods,
             ...dateTimeTimezoneMethods,
             ...errorUtilMethods,
+            ...scriptUtilConstructors,
+            ...scriptUtilRequestMethods,
         ];
         return allFns.find((f) => f.name.toLowerCase() === lower) ?? null;
     }
@@ -379,6 +383,8 @@ export class SfmcLanguageService {
             ...httpHeaderMethods,
             ...dateTimeTimezoneMethods,
             ...errorUtilMethods,
+            ...scriptUtilConstructors,
+            ...scriptUtilRequestMethods,
         ];
     }
 
